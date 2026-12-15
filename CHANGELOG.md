@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 ### Changed
 - [issue/116](https://github.com/podaac/tig/issues/116): Poetry update python libraries for cumulus consolidation.
+- Poetry update for release 0.17.1; pygeogrids ^0.5.0 → ^0.6.0 (packaging only, no grid API changes)
 ### Deprecated
 ### Removed
 ### Fixed

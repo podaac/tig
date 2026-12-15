@@ -2105,18 +2105,18 @@ files = [
 
 [[package]]
 name = "pygeogrids"
-version = "0.5.3"
+version = "0.6.0"
 description = "Module for creation and handling of discrete global grids"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.11.5"
 groups = ["main"]
 files = [
-    {file = "pygeogrids-0.5.3-py2.py3-none-any.whl", hash = "sha256:fb2eed4063ae2b04efd7d8adcc1b6c6688cfac94f84715d81309cd07cfb3bd0a"},
-    {file = "pygeogrids-0.5.3.tar.gz", hash = "sha256:031501903a2890e80dfa7cc50c5499f6f1d1e93e3458888fb1a39cab53c9fded"},
+    {file = "pygeogrids-0.6.0-py3-none-any.whl", hash = "sha256:ac61017925dfe04285becc1f51abc64b04de4e45b031c1e883358439b03e33bb"},
+    {file = "pygeogrids-0.6.0.tar.gz", hash = "sha256:07fc1d4007217d9584cedc6e42b70f68b58ac798d8f0b4e72f86fad7d3fd4129"},
 ]
 
 [package.dependencies]
-netCDF4 = "*"
+netcdf4 = "*"
 numpy = "*"
 pandas = "*"
 pykdtree = "*"
@@ -2124,8 +2124,7 @@ pyproj = "*"
 scipy = "*"
 
 [package.extras]
-docs = ["ipykernel", "matplotlib", "nbconvert", "nbsphinx", "sphinx_rtd_theme"]
-testing = ["pytest", "pytest-cov"]
+docs = ["ipykernel", "matplotlib", "nbconvert", "nbsphinx", "sphinx", "sphinx-rtd-theme"]
 
 [[package]]
 name = "pygments"
@@ -3155,4 +3154,4 @@ test = ["pytest", "pytest-cov"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12, <3.13"
-content-hash = "b02a1eec653e5bca5fb2e5b4501fd5df014df427267436809d980e081bd3814c"
+content-hash = "20363ec7167219127d66bc9a31f44b2e430b82dfdd3889436a0c72a1715b1dd9"

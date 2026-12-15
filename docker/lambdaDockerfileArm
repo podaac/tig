@@ -2,19 +2,20 @@ FROM public.ecr.aws/lambda/python:3.12-arm64
 
 ARG SOURCE
 
-# Combine commands to reduce layers and use --no-cache for microdnf
-RUN microdnf install -y gcc gcc-c++ make && \
-    microdnf clean all && \
-    rm -rf /var/cache/dnf
+# Patch OS packages the base image hasn't updated yet (dnf needs --releasever)
+RUN dnf --releasever=latest upgrade -y && \
+    dnf clean all
 
-# Install dependencies in a single layer
+# Install dependencies in a single layer. No build tools: all compiled
+# deps ship arm64 wheels. Remove pip after, it isn't needed at runtime.
 RUN pip3 install --no-cache-dir \
     awslambdaric \
     --target $LAMBDA_TASK_ROOT && \
-    pip3 install --no-cache-dir --force \
+    pip3 install --no-cache-dir --force --prefer-binary \
     --index-url https://pypi.org/simple/ \
     --extra-index-url https://test.pypi.org/simple/ \
-    --target "${LAMBDA_TASK_ROOT}" ${SOURCE}
+    --target "${LAMBDA_TASK_ROOT}" ${SOURCE} && \
+    python3 -m pip uninstall -y pip
 
 ENTRYPOINT []
 CMD ["podaac.lambda_handler.lambda_handler.handler"]
